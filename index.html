@@ -11,6 +11,36 @@
     <h1>Follow the data through a function</h1>
     <p>Two steel spheres collide head-on. Watch the values go into a function as
        parameters, and watch the answer come back through <code>return</code>.</p>
+    <details id="explanation">
+      <summary>How do functions work?</summary>
+      <div>
+        <p>A <strong>function</strong> is a named block of code that does one job. You give it
+           data, it works on that data, and it gives you back an answer. Here is a small one:</p>
+<pre>function add(a, b) {
+  return a + b;
+}
+
+const sum = add(2, 3); // sum is now 5</pre>
+        <ol>
+          <li><strong>Define it.</strong> The <code>function</code> block describes the job.
+              Nothing inside it runs yet.</li>
+          <li><strong>Call it.</strong> <code>add(2, 3)</code> runs the function. The code that
+              made the call waits until the function finishes.</li>
+          <li><strong>Data goes in.</strong> The values in the call, <code>2</code> and
+              <code>3</code>, are <em>arguments</em>. They are copied, in order, into the
+              <em>parameters</em> <code>a</code> and <code>b</code>.</li>
+          <li><strong>The body runs.</strong> The lines run from top to bottom. Parameters, and
+              variables made inside the function, can't be used outside it.</li>
+          <li><strong>Data comes out.</strong> <code>return</code> ends the function and sends one
+              value back. The call <code>add(2, 3)</code> is replaced by that value, so
+              <code>sum</code> becomes <code>5</code>.</li>
+        </ol>
+        <p><strong>Why use them?</strong> You can write the code once and call it many times with
+           different data, and you can test each job on its own.</p>
+        <p><strong>In the demo below,</strong> the function is <code>momentumTransfer</code>, the
+           event handler calls it, and the answer is stored in <code>transfer</code>.</p>
+      </div>
+    </details>
   </header>
 
   <div class="narrator">

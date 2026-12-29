@@ -11,6 +11,24 @@ h2 { margin: 0 0 12px; font-size: 1.15rem; }
 h3 { margin: 16px 0 6px; font-size: .9rem; color: var(--muted); }
 header p { margin: 6px 0 16px; max-width: 65ch; }
 
+/* The explanation: a <details> element whose summary looks like a button */
+#explanation { margin-bottom: 16px; }
+#explanation summary {
+  display: inline-block; padding: 9px 18px; font-weight: 600; cursor: pointer; list-style: none;
+  color: #1c62b0; background: var(--panel); border: 2px solid #1c62b0; border-radius: 5px;
+}
+#explanation summary::-webkit-details-marker { display: none; }
+#explanation summary::after { content: " +"; }
+#explanation[open] summary::after { content: " \2212"; }
+#explanation > div {
+  max-width: 75ch; margin-top: 10px; padding: 4px 20px;
+  background: var(--panel); border: 2px solid var(--line); border-radius: 8px;
+}
+#explanation p { margin: 12px 0; max-width: none; }
+#explanation pre { margin: 0; padding: 10px; }
+#explanation ol { padding-left: 24px; }
+#explanation li { margin-bottom: 6px; }
+
 /* One color per value, kept for its whole journey */
 .c1 { --c: #1c62b0; } .c2 { --c: #a34a00; } .c3 { --c: #7a3aa8; }
 .c4 { --c: #0b7265; } .c5 { --c: #b3203f; }

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parameter Passing: Colliding Steel Spheres</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Follow the data through a function</h1>
+    <p>Two steel spheres collide head-on. Watch the values go into a function as
+       parameters, and watch the answer come back through <code>return</code>.</p>
+  </header>
+
+  <div class="narrator">
+    <p id="caption" aria-live="polite">Enter the values, then press Calculate.</p>
+    <button type="button" id="next" hidden>Next step</button>
+  </div>
+
+  <main>
+    <section class="panel" id="page-panel">
+      <h2>1. Web page</h2>
+      <form id="collision-form">
+        <fieldset id="controls">
+          <legend>Sphere A (on the left)</legend>
+          <div class="pair">
+          <label class="c1">Mass (kg)
+            <input id="mass-a" type="number" min="0.001" step="any" value="2" required></label>
+          <label class="c2">Velocity (m/s)
+            <input id="velocity-a" type="number" step="any" value="3" required></label>
+          </div>
+          <p class="legend">Sphere B (on the right)</p>
+          <div class="pair">
+          <label class="c3">Mass (kg)
+            <input id="mass-b" type="number" min="0.001" step="any" value="1" required></label>
+          <label class="c4">Velocity (m/s)
+            <input id="velocity-b" type="number" step="any" value="0" required></label>
+          </div>
+          <p class="hint">Positive velocity moves right, negative moves left.</p>
+          <label class="inline"><input id="step-mode" type="checkbox"> Pause after each step</label>
+          <label class="inline">Speed
+            <select id="speed">
+              <option value="1.8">Slow</option>
+              <option value="1" selected>Normal</option>
+              <option value="0.45">Fast</option>
+            </select></label>
+          <button type="submit">Calculate</button>
+        </fieldset>
+      </form>
+      <div class="result">
+        <span>Momentum transferred from A to B</span>
+        <output id="result">—</output>
+      </div>
+    </section>
+
+    <section class="panel" id="handler-panel">
+      <h2>2. Event handler</h2>
+      <pre id="handler-code"></pre>
+      <h3>Its variables</h3>
+      <dl class="slots">
+        <div class="c1"><dt>massA</dt><dd id="arg-1"></dd></div>
+        <div class="c2"><dt>velocityA</dt><dd id="arg-2"></dd></div>
+        <div class="c3"><dt>massB</dt><dd id="arg-3"></dd></div>
+        <div class="c4"><dt>velocityB</dt><dd id="arg-4"></dd></div>
+        <div class="c5"><dt>transfer</dt><dd id="received"></dd></div>
+      </dl>
+    </section>
+
+    <section class="panel" id="function-panel">
+      <h2>3. Function</h2>
+      <h3>Parameters: data in</h3>
+      <dl class="slots">
+        <div class="c1"><dt>mass1</dt><dd id="param-1"></dd></div>
+        <div class="c2"><dt>velocity1</dt><dd id="param-2"></dd></div>
+        <div class="c3"><dt>mass2</dt><dd id="param-3"></dd></div>
+        <div class="c4"><dt>velocity2</dt><dd id="param-4"></dd></div>
+      </dl>
+      <pre id="function-code"></pre>
+      <h3>Return value: data out</h3>
+      <dl class="slots">
+        <div class="c5"><dt>return</dt><dd id="returned"></dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>Black arrows: the next line to run. Blue arrow: the function call. Red arrow: the return. The code shown is the code that runs, minus the animation calls. The
+    collision is assumed to be head-on and perfectly elastic (real steel loses a little energy).</footer>
+
+  <script src="visualizer.js"></script>
+  <script src="program.js"></script>
+</body>
+</html>
